@@ -1,0 +1,574 @@
+@import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Kaushan+Script&display=swap');
+/* --- Global --- */
+body, html {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  /* background-color: black; */
+  color: white;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* --- Hero Section --- */
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh; /* Full screen height for blur section */
+  overflow: hidden;
+}
+
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%;
+  overflow: hidden;
+  filter: blur(6px);
+  -webkit-filter: blur(6px);
+  z-index: -1;
+}
+
+.bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-text {
+  background-color: rgba(24, 23, 23, 0.5);
+  color: whitesmoke;
+  font-weight: bold;
+  border: 3px solid #f1f1f1;
+  border-radius: 10px;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 80%;
+  padding: 20px;
+  text-align: center;
+}
+
+#AF {
+  color: goldenrod;
+  
+  font-family: "Gloria Hallelujah",cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* --- Email Form --- */
+.mailid {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#mail {
+  width: 300px;
+  height: 35px;
+  border-radius: 5px;
+  border: none;
+  padding: 0 10px;
+}
+
+#mailbtn {
+  background-color: #ff6a4d;
+  color: white;
+  font-weight: 700;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#mailbtn:hover {
+  background-color: #ff4b2b;
+}
+
+/* --- Navbar --- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* background: rgba(0,0,0,0.7); */
+  background-color: #010101;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  z-index: 3;
+}
+
+.navbar-logo img {
+  height: 50px;
+  object-fit: contain;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar-links a {
+  color: gold;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+}
+
+/* .navbar-search {
+  display: flex;
+  align-items: center;
+  gap: 25px; 
+} */
+
+.navbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-btn {
+  padding: 6px 12px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.search-results-box {
+  background: #111;
+  color: white;
+  padding: 15px;
+  margin-top: 10px;
+}
+.loader-container {
+  position: fixed;           /* Use fixed position to ensure it's always at the center */
+  top: 50%;                  /* Position the loader in the vertical center */
+  left: 50%;                 /* Position the loader in the horizontal center */
+  transform: translate(-50%, -50%); /* Offset by 50% of the loader's size to truly center it */
+  z-index: 1000;             /* Ensure the loader is above other content */
+  background-color: rgba(255, 255, 255, 0.7); /* Optional: semi-transparent background */
+  padding: 10px;             /* Add padding if you need more space around the loader */
+  border-radius: 8px;        /* Optional: round the corners of the loader container */
+}
+
+/* Main content styling */
+.main-content {
+  margin-top: 100px; /* Add margin to avoid overlapping with the loader */
+}
+
+.navbar-search {
+  position: relative;   /* keeps dropdown near the input */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-search input {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 2px solid #ccc;
+  width: 200px;
+}
+
+.search-menu {
+  position: absolute;
+  top: 40px;            /* moves menu BELOW input */
+  left: 0;
+  width: 200px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  z-index: 1000;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.search-menu li {
+  padding: 6px 12px;
+}
+
+.search-menu li:hover {
+  background: #f0f0f0;
+}
+
+.search-menu a {
+  text-decoration: none;
+  color: black;
+  display: block;
+}
+
+.signin-btn {
+  padding: 10px 20px;
+  background-color: #ff4b2b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.signin-btn:hover {
+  background-color: #ff6a4d;
+}
+
+/* --- TRENDING SECTION --- */
+.trending {
+  background-color: black;
+  padding: 60px 20px;
+  color: goldenrod;
+  text-align: center;
+}
+
+.trending h3 {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+.trend-image {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.trend-image img {
+  width: 160px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.trend-image img:hover {
+  transform: scale(1.05);
+}
+
+/* new trend */
+.trend-image {
+  display: flex;
+  gap: 20px;
+}
+
+.movie-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.movie-card img {
+  width: 150px;
+  border-radius: 10px;
+  filter: blur(1.5px) brightness(0.6);
+  transition: all 0.3s ease;
+}
+
+.movie-card:hover img {
+  filter: blur(0) brightness(0.8);
+  transform: scale(1.05);
+}
+
+.lock-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  color: white;
+  pointer-events: none;
+}
+
+
+/* Modal Styles */
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  z-index: 1000;
+}
+
+.modal-content {
+  position: relative;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 30px;
+  font-weight: bold;
+  color: rgb(225, 71, 71);
+  cursor: pointer;
+}
+
+
+/* --- Responsive Tweaks --- */
+@media (max-width: 768px) {
+  .bg-text {
+    width: 90%;
+    font-size: 0.9rem;
+  }
+
+  .trend-image img {
+    width: 120px;
+    height: 160px;
+  }
+
+  .mailid {
+    flex-direction: column;
+    bottom: 20px;
+  }
+}
+
+/* signup MODAL */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: #111;
+  padding: 25px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-box input {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.modal-btn {
+  background-color: red;
+  padding: 10px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.modal-switch span {
+  color: #00aaff;
+  cursor: pointer;
+  margin-left: 5px;
+  font-weight: bold;
+}
+/* reason */
+
+.reason {
+    margin: 0;
+    border: 0;
+    padding: 10px 100px;
+    background-color: rgb(53, 50, 50);
+    height: 950px;
+}
+#join{
+  color: goldenrod;
+}
+.skills-section>h1 {
+    text-align: center;
+    color: white;
+    text-shadow: 10px 10px 3px rgb(142, 138, 138);
+}
+
+.skills-section>h2 {
+    text-align: center;
+    color: #d4d1d1;
+}
+
+.skills-container {
+    /* height: 85vh; */
+    height: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    /* flex-direction: column; */
+    align-items: center;
+    justify-content: space-between;
+}
+
+.skill-items {
+    width: 350px;
+    height: 300px;
+    padding: 2px;
+    /* box-shadow: rgba(219, 192, 21, 0.4) 5px 5px, rgba(222, 187, 29, 0.3) 10px 10px, rgba(220, 172, 13, 0.2) 15px 15px, rgba(232, 166, 10, 0.1) 20px 20px, rgba(232, 164, 3, 0.05) 25px 25px; */
+    /* box-shadow: rgba(240, 46, 170, 0.4) 5px 5px, rgba(240, 46, 170, 0.3) 10px 10px, rgba(240, 46, 170, 0.2) 15px 15px, rgba(240, 46, 170, 0.1) 20px 20px, rgba(240, 46, 170, 0.05) 25px 25px; */
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-items>h2 {
+    color: gold;
+}
+
+.skill-items>p {
+    color: white;
+}
+
+.stars {
+    color: rgb(228, 166, 8);
+    font-size: 20px;
+}
+
+/* ================= faq style ================*/
+
+.faq-section {
+  background: #010101;
+  color: #fff;
+  padding: 60px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 10px;
+  
+}
+
+.faq-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: goldenrod;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-item {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.faq-item:hover {
+  background: #222;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.mid > button{
+ background-color: #ff4b2b;
+}
+#ma{
+  width: 300px;
+  height: 35px;
+  border-radius: 5px;
+  border: none;
+  padding: 0 10px;
+}
+.mail{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.faq-answer {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.faq-icon {
+  font-size: 1.3rem;
+  color: gold;
+  font-weight: bold;
+}
+
+.faq-item.active {
+  border: 1px solid gold;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    justify-items: center;
+    background-color: #010101;
+    width: 100%;
+    padding: 20px;
+    flex-wrap: wrap;
+    text-decoration: underline;
+    
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.footer hr {
+    width: 100%;
+    margin-top: 20px;
+    border: 0.5px solid gray;
+}
+
+
+.end {
+    /* margin-top: 75px; */
+    text-align: center;
+    color: whitesmoke;
+    text-shadow: 5px 5px 5px rgb(236, 173, 56);
+}
